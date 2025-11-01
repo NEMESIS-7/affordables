@@ -1,1 +1,1 @@
-web: java -Dserver.port=$PORT -jar target/*.jar
+web: java -Xmx400m -Xms200m -Dserver.port=$PORT -jar target/*.jar
