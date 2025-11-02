@@ -2,6 +2,7 @@ package org.reynolds.uniaffordables.modules.payment.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.github.cdimascio.dotenv.Dotenv;
 import org.reynolds.uniaffordables.modules.cart.repo.CartItemRepository;
 import org.reynolds.uniaffordables.modules.cart.repo.CartRepository;
 import org.reynolds.uniaffordables.modules.order.enums.OrderStatus;
@@ -32,7 +33,8 @@ public class PaymentService {
     private final CartItemRepository cartItemRepository;
     private final CartRepository cartRepository;
 
-    private final String secretKey = System.getenv("PAYSTACK_SECRET") ;
+    Dotenv dotenv = Dotenv.configure().load();
+    private final String secretKey = dotenv.get("PAYSTACK_SECRET") ;
 
     public PaymentService(RestTemplate restTemplate,
                           PaymentRepository paymentRepository,

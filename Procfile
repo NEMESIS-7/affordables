@@ -1,1 +1,1 @@
-web: java -Xmx400m -Xms200m -Dserver.port=$PORT -jar target/*.jar
+web: java -Xmx400m -Xms200m -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:+UseStringDeduplication -XX:+OptimizeStringConcat -Dserver.port=$PORT -jar target/*.jar
