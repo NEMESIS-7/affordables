@@ -1,6 +1,5 @@
 package org.reynolds.uniaffordables.modules.auth.service;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import org.reynolds.uniaffordables.modules.auth.dto.*;
 import org.reynolds.uniaffordables.modules.auth.exception.SMSNotSent;
 import org.springframework.http.*;
@@ -25,8 +24,7 @@ public class ArkeselSMSService {
     private static final String verifyAPI = "https://sms.arkesel.com/api/otp/verify";
     private static final String smsAPI = "https://sms.arkesel.com/api/v2/sms/send";
 
-    static Dotenv dotenv = Dotenv.configure().load();
-    private static final String arkeselAPIKey = dotenv.get("ARKESEL_API_KEY");
+    private static final String arkeselAPIKey = System.getenv("ARKESEL_API_KEY");
 
 
     public ArkeselResponse sendOTPSms(String phoneNumber){

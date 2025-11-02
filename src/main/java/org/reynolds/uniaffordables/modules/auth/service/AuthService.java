@@ -8,7 +8,6 @@ import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
-import io.github.cdimascio.dotenv.Dotenv;
 import lombok.extern.slf4j.Slf4j;
 import org.reynolds.uniaffordables.modules.auth.dto.*;
 import org.reynolds.uniaffordables.modules.auth.exception.InvalidOTP;
@@ -65,8 +64,7 @@ public class AuthService {
     private final ArkeselSMSService arkeselSMSService;
     private final ObjectMapper objectMapper;
 
-    Dotenv dotenv = Dotenv.configure().load();
-    private final String secretKey = dotenv.get("PAYSTACK_SECRET");
+    private final String secretKey = System.getenv("PAYSTACK_SECRET");
 
     @Autowired
     public AuthService(UserRepository userRepository,
@@ -331,7 +329,7 @@ public class AuthService {
     }
 
     public LoginResponse loginWithGoogle(String idToken) throws GeneralSecurityException, IOException {
-        String googleClientID = dotenv.get("OAUTH_CLIENT_ID");
+        String googleClientID = System.getenv("OAUTH_CLIENT_ID");
         GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
                 new NetHttpTransport(),
                 GsonFactory.getDefaultInstance()
@@ -396,9 +394,9 @@ public class AuthService {
 
             // 4. Validate client ID
             Set<String> expectedClientIds = Set.of(
-                    dotenv.get("OAUTH_CLIENT_ID"),
-                    dotenv.get("OAUTH_CLIENT_ID_IOS"),
-                    dotenv.get("OAUTH_CLIENT_ID_ANDROID")
+                    System.getenv("OAUTH_CLIENT_ID"),
+                    System.getenv("OAUTH_CLIENT_ID_IOS"),
+                    System.getenv("OAUTH_CLIENT_ID_ANDROID")
             );
             if (!expectedClientIds.contains(aud)) {
                 throw new RuntimeException("Invalid client ID");
@@ -450,7 +448,7 @@ public class AuthService {
         JsonNode node = mapper.readTree(payloadJson);
 
         String aud = node.get("aud").asText();
-        if (!aud.equals(dotenv.get("OAUTH_CLIENT_ID"))) {
+        if (!aud.equals(System.getenv("OAUTH_CLIENT_ID"))) {
             throw new SecurityException("Invalid client ID");
         }
 

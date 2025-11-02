@@ -1,6 +1,5 @@
 package org.reynolds.uniaffordables.modules.payment.service;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import org.reynolds.uniaffordables.modules.payment.dto.CreateSubAccountResponse;
 import org.reynolds.uniaffordables.modules.payment.dto.SubAccountDTO;
 import org.reynolds.uniaffordables.modules.payment.models.SubAccount;
@@ -32,9 +31,8 @@ public class SubAccountsService {
         this.subAccountRepository = subAccountRepository;
     }
 
-    Dotenv dotenv = Dotenv.configure().load();
     private final String uri = "https://api.paystack.co/subaccount";
-    private final String secretKey = dotenv.get("PAYSTACK_SECRET");
+    private final String secretKey = System.getenv("PAYSTACK_SECRET");
 
 
     public CreateSubAccountResponse createSubAccount(SubAccountDTO subAccountDTO) {
